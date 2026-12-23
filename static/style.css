@@ -110,3 +110,25 @@ button:hover, .add-btn:hover {
 tr:hover {
     background-color: #f1f8f4;
 }
+.stats {
+    display: flex;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.stat-box {
+    flex: 1;
+    background: #e8f5ed;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.stat-box h3 {
+    color: #176b45;
+}
+
+.stat-box h2 {
+    font-size: 28px;
+    color: #222;
+}
