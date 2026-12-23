@@ -14,8 +14,8 @@ def get_db_connection():
 
 # Home page - Display and search books
 @app.route("/")
+@app.route("/")
 def index():
-
     search = request.args.get("search", "")
     filter_type = request.args.get("filter", "")
 
@@ -34,18 +34,28 @@ def index():
     books = conn.execute(query, params).fetchall()
 
     total_books = conn.execute(
-    "SELECT COUNT(*) FROM books"
-).fetchone()[0]
+        "SELECT COUNT(*) FROM books"
+    ).fetchone()[0]
 
-available_books = conn.execute(
-    "SELECT COUNT(*) FROM books WHERE status = 'Available'"
-).fetchone()[0]
+    available_books = conn.execute(
+        "SELECT COUNT(*) FROM books WHERE status = 'Available'"
+    ).fetchone()[0]
 
-issued_books = conn.execute(
-    "SELECT COUNT(*) FROM books WHERE status = 'Issued'"
-).fetchone()[0]
+    issued_books = conn.execute(
+        "SELECT COUNT(*) FROM books WHERE status = 'Issued'"
+    ).fetchone()[0]
 
     conn.close()
+
+    return render_template(
+        "index.html",
+        books=books,
+        search=search,
+        filter_type=filter_type,
+        total_books=total_books,
+        available_books=available_books,
+        issued_books=issued_books
+    )
 
     return render_template(
     "index.html",
