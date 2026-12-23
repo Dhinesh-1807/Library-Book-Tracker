@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Book Tracker</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Library Book Tracker</h1>
+        <p>Manage your library books easily</p>
+
+        <a href="/add" class="add-btn">+ Add New Book</a>
+
+        <h2>All Books</h2>
+
+<!-- Search Form -->
+<form action="/" method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search book by title..."
+        value="{{ search }}"
+    >
+
+    <button type="submit">Search</button>
+
+</form>
+
+<!-- Available Books Filter -->
+<a href="/?filter=available" class="add-btn">
+    Available Books
+</a>
+
+<a href="/" class="back-btn">
+    Show All Books
+</a>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for book in books %}
+            <tr>
+                <td>{{ book.id }}</td>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.status }}</td>
+
+                <td>
+                    {% if book.status == 'Available' %}
+                        <a href="/issue/{{ book.id }}"
+                           class="issue-btn">Issue</a>
+                    {% else %}
+                        <a href="/return/{{ book.id }}"
+                           class="return-btn">Return</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        {% if not books %}
+            <p>No books available. Add your first book!</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
